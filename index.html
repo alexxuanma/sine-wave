@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Sound Ruler" />
   <meta name="theme-color" content="#0b0f17" />
   <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE60lEQVR42u3dO1IrMRCFYTNFRuDQa2AHBOSsmZyAHdw1ELKDG7jKRfk549GjW/5OBJQ9VtF/n25pJM/Ty3a3ITqnyb+AwEHgIHAQOAgcBA4CB4GDwEHgIAIHgYPW67n7CHZf/4Thkn7eXzt++lOXW/aASAFKUzgwkYuSFnBcZ+L34028L2n7+d2RkupwnCUDEKVAqcpHRThOscBEJUoqIVILjiMyYFEbkRp8lIcDFsMgMiEjtY7+w2XngyWd4+/IYNHRQkr5x4SM8SyklH9MyMBHRTiQMSofEzLwUb3nQEbYKUwfOA5gIiMsH2vMY1pPBgXX3ZGaCkJKgxWXaSWMyBi4uExryKCxi8tUBEwasrjYfU7l4NBtPE7nwTkIHFQbDjXloSoL5yBwEDioDxwajkdrOzgHgYPAQeAgcBA4CBwEDhpFz+lGfOWbkKzOPaJz7IHYfn5f/46swwuuv4zGgWNpvPHxEGVlZYD3b1drBnSOUqnPQkaDo2xE8TEOHDViiY8R4KgXRXzkhqN2/PAx2lSWTGWXpfXRBHXRKojJbTLnmB/d34+30+ie/aPi8lhl5ToBLGFAOGam8pzYz+SDeeSA41KcjsI83xVmvhEficvKvnPch3ZpvTi86/fjDQQjzFYuJfd9nQQs0jvH2fjV6CvPXhM9ceG4FJs1BWVpccFHxLJyc09XEQuZU1wsi+VrSAkca1csml0HHFH60LIRvXllnUf0qeyh9lcKVdWLg6N6K1pvS/DNzlRbqiGlwHDcdPV66XvzyipOaOeobewKR1w44qcm8wjqHG3SmnlEhCNLUjKPcM7RMqGZRyw4cqUj8wjkHO1TmXlEgSNjIjKPEM7RK4kTrYn1GskkBYMPvuMXFU0NEvRKjvat/bk6j/Z8TM3CoAdMx8fUOFPr7egZsvM4/fT9Nya2GdXUJR7RXISrxZqtxInHnH1AAYtIg1HZ7EPgyNZ5dNwVBY7cbUeb0YIj4jQyyMohOPKZR7NxgiNcQse54QCOZObRcoTgiJXWoe5TgiOTeTQeGzgCJXe07Q3guCdBuzzXob2lgSNElsfcEgWOHJ1Hl/GAo3+6h91JCY5Vybo+rnOu0MvGwEHgCGkekW0DHD2bj/iHNsARetrS99PB0ae4BC8o4OhWXLKcAgRHSXufE/WCj6UCx1B8JCIDHE3rS7oz5eCoMnc4OrG46ABjnNs64FjMx9IH2K58ZC44xpyVVH0xOHIXl6ovBscIfCQlAxydZ7aRyQBHiFwPu98dHJ3jGvkkxLMAF4nuHRON+KfrOEdJRG4uVBR5mDI4Ri4xWY7zKys5Jrqcg8BB4CBwEDgIHETgIHBQGzh+3l/3P3j+WUYdonaII+cgZYXAQXHh0HY8TsPBOQgc1AYOleVBagrnoGpwMI9EttEIjqXuRBF0R9SmlZ/EPIbsNor1HPgYr6CshUNxGbigFHAOxWXUglJ4KouPkQpKGTj+gomPaGSsLP0FnAMfQ5JRrKzgYzwySvYc+BiMjM1m8/Sy3RUc4u7r399fhzlSnKj9LLjEUPjG29HIWEheMso7BwsZA4u6cJzyAZFKWGyqrVZXhOMSIigpxcSm8k2M6nBc4gModwPRhoxGcMykhO7r+geBAyUpmOgMB1DCAhELDgoru88JHAQOAgeBg8BB4CBwEDgIHAQOInDQfP0HwMBo220ENbAAAAAASUVORK5CYII=" />
-  <title>Sound Ruler V3.3 · 声学测试工具</title>
+  <title>Sound Ruler V3.6 · 声学测试工具</title>
   <style>
     :root {
       --bg-app: #0b0f17;
@@ -59,6 +59,7 @@
     }
 
     .app-shell {
+      width: 100%;
       max-width: 760px;
       margin: 0 auto;
       display: flex;
@@ -170,7 +171,8 @@
       background: linear-gradient(135deg, #0ea5e9, #06b6d4);
       border-color: #22d3ee;
       color: #04131c;
-      min-width: 92px;
+      min-width: 108px;
+      padding: 8px 16px;
     }
 
     .btn-play.playing {
@@ -576,16 +578,37 @@
       gap: 4px;
     }
 
-    /* Anomaly Editor & Log Panel */
+    /* Anomaly Editor & Log Panel (Fixed non-blocking bottom floating card) */
+    @keyframes anomalySlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .anomaly-panel {
-      background: var(--bg-panel);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      border-radius: 12px;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      z-index: 60;
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(17, 25, 40, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      border-radius: 14px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.62), 0 10px 28px rgba(0, 0, 0, 0.55);
+      animation: anomalySlideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .anomaly-header {
@@ -1065,51 +1088,75 @@
 
     @media (max-width: 560px) {
       body {
-        padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
         padding-right: calc(env(safe-area-inset-right, 0px) + 10px);
-        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
         padding-left: calc(env(safe-area-inset-left, 0px) + 10px);
       }
+      .anomaly-panel {
+        left: 10px;
+        right: 10px;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      }
+      .anomaly-input {
+        font-size: 16px;
+        padding: 7px 10px;
+      }
       .app-shell {
-        gap: 8px;
+        gap: 9px;
       }
       .top-bar {
-        padding: 7px 8px;
-        gap: 5px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 9px;
       }
       .brand {
-        gap: 5px;
-        overflow: hidden;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
       }
       .brand-icon {
-        width: 22px;
-        height: 22px;
-        border-radius: 6px;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
       }
       .brand-icon svg {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
       }
       .brand h1 {
-        font-size: 0.78rem;
+        font-size: 0.96rem;
+        flex: 1;
       }
       .badge {
-        padding: 2px 6px;
-        font-size: 0.65rem;
-        gap: 4px;
+        padding: 3px 9px;
+        font-size: 0.72rem;
+        gap: 5px;
         flex-shrink: 0;
       }
       .transport-actions {
-        gap: 4px;
+        width: 100%;
+        gap: 8px;
       }
       .btn {
-        padding: 5px 8px;
-        font-size: 0.74rem;
-        border-radius: 7px;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+        border-radius: 10px;
+      }
+      .btn-mute {
+        flex: 1;
       }
       .btn-play {
-        min-width: 72px;
-        padding: 5px 9px;
+        flex: 2;
+        font-size: 0.98rem;
+        font-weight: 700;
+        min-width: 0;
+        padding: 10px 14px;
       }
       .monitor-strip {
         grid-template-columns: 1fr;
@@ -1179,7 +1226,7 @@
             <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 0" />
           </svg>
         </div>
-        <h1 style="white-space: nowrap;">Sound Ruler <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan); font-weight: 600;">V3.3</span></h1>
+        <h1 style="white-space: nowrap;">Sound Ruler <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-cyan); font-weight: 600;">V3.6</span></h1>
         <div class="badge" id="statusBadge">
           <span class="led" id="statusLed"></span>
           <span id="statusText">待机</span>
@@ -2927,9 +2974,6 @@
         updatePendingAnomalyPill();
         el.anomalyEditor.classList.remove('hidden');
         el.anomalyNoteInput.value = '';
-        setTimeout(() => {
-          el.anomalyNoteInput.focus();
-        }, 80);
         showToast(`已锁定 ${state.pendingAnomalyFreq.toFixed(1)} Hz，可微调并记录异音`);
       }
 
@@ -2956,7 +3000,6 @@
         } else if (!cur.includes(tag)) {
           el.anomalyNoteInput.value = `${cur}，${tag}`;
         }
-        el.anomalyNoteInput.focus();
       });
 
       el.btnCancelAnomaly.addEventListener('click', () => {
