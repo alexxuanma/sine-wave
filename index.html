@@ -885,18 +885,23 @@
       }
 
       // ==========================================
-      // Audio Engine (Web Audio API + iOS Unlock)
+      // Audio Engine (Web Audio API + iOS Stall Self-Heal)
       // ==========================================
       let iosUnlockAudioEl = null;
+      let iosUnlockedOnce = false;
+      let stallWatchdogTimer = null;
       const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
-      function unlockIosAudioSession() {
-        try {
-          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
-            navigator.audioSession.type = 'playback';
-          }
-        } catch (e) {}
+      // Set iOS 17+ audioSession once on startup (avoiding mid-play route renegotiation)
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (e) {}
 
+      function unlockIosAudioSessionOnce() {
+        if (iosUnlockedOnce) return;
+        iosUnlockedOnce = true;
         try {
           if (!iosUnlockAudioEl) {
             iosUnlockAudioEl = document.createElement('audio');
@@ -910,8 +915,25 @@
         } catch (e) {}
       }
 
-      function ensureAudioContext() {
-        unlockIosAudioSession();
+      function teardownAudioContext() {
+        if (state.osc) {
+          try { state.osc.stop(); state.osc.disconnect(); } catch (e) {}
+          state.osc = null;
+        }
+        if (state.audioCtx) {
+          try { state.audioCtx.close(); } catch (e) {}
+          state.audioCtx = null;
+          state.analyser = null;
+          state.ampGain = null;
+          state.gateGain = null;
+        }
+      }
+
+      function ensureAudioContext(forceRebuild) {
+        unlockIosAudioSessionOnce();
+        if (forceRebuild || (state.audioCtx && (state.audioCtx.state === 'closed' || state.audioCtx.state === 'interrupted'))) {
+          teardownAudioContext();
+        }
         if (!state.audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           state.audioCtx = new AudioContextClass();
@@ -937,14 +959,6 @@
           el.sampleRateBadge.textContent = `Fs:${(state.audioCtx.sampleRate / 1000).toFixed(0)}k`;
         }
 
-        try {
-          const emptyBuf = state.audioCtx.createBuffer(1, 1, state.audioCtx.sampleRate || 44100);
-          const srcNode = state.audioCtx.createBufferSource();
-          srcNode.buffer = emptyBuf;
-          srcNode.connect(state.audioCtx.destination);
-          srcNode.start(0);
-        } catch (e) {}
-
         if (state.audioCtx.state !== 'running') {
           return state.audioCtx.resume().catch(() => {});
         }
@@ -967,8 +981,9 @@
         state.osc.frequency.setTargetAtTime(safeFreq, now, 0.008);
       }
 
-      function startPlayback() {
-        const resumePromise = ensureAudioContext();
+      function startPlayback(forceRebuild) {
+        clearTimeout(stallWatchdogTimer);
+        const resumePromise = ensureAudioContext(Boolean(forceRebuild));
         const now = state.audioCtx.currentTime;
 
         if (state.osc) {
@@ -994,8 +1009,8 @@
         state.ampGain.gain.setValueAtTime(targetAmp, now);
 
         state.gateGain.gain.cancelScheduledValues(now);
-        state.gateGain.gain.setValueAtTime(0, now);
-        state.gateGain.gain.setTargetAtTime(1.0, now, 0.008);
+        state.gateGain.gain.setValueAtTime(0.0001, now);
+        state.gateGain.gain.linearRampToValueAtTime(1.0, now + 0.015);
 
         state.osc.start();
         state.isPlaying = true;
@@ -1009,13 +1024,27 @@
               state.sweepStartTime = t - state.sweepElapsed;
             }
             state.gateGain.gain.cancelScheduledValues(t);
-            state.gateGain.gain.setTargetAtTime(1.0, t, 0.008);
+            state.gateGain.gain.setValueAtTime(1.0, t);
             updateTransportUI();
           });
+        }
+
+        // iOS WebKit stall watchdog: if AudioContext clock is frozen after 300ms
+        // (common after Bluetooth route switch or returning from background),
+        // automatically rebuild a fresh AudioContext once.
+        if (!forceRebuild) {
+          const checkTime = now;
+          stallWatchdogTimer = setTimeout(() => {
+            if (!state.isPlaying || !state.audioCtx) return;
+            if (state.audioCtx.currentTime <= checkTime + 0.001) {
+              startPlayback(true);
+            }
+          }, 300);
         }
       }
 
       function stopPlayback() {
+        clearTimeout(stallWatchdogTimer);
         if (!state.isPlaying || !state.audioCtx) return;
         const now = state.audioCtx.currentTime;
 
@@ -1033,6 +1062,14 @@
         state.isPlaying = false;
         updateTransportUI();
       }
+
+      // Clean up idle AudioContext when iOS PWA goes to background so reopening always gets a fresh audio thread
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !state.isPlaying && state.audioCtx) {
+          teardownAudioContext();
+          el.sampleRateBadge.textContent = 'Fs: --';
+        }
+      });
 
       function computeAutoSweepFreq(elapsedInCycle) {
         const f1 = clamp(state.f1, 1, getMaxSafeFreq());
@@ -1463,6 +1500,13 @@
       updateTransportUI();
       updateReadouts();
       mainLoop();
+
+      // Register offline Service Worker on HTTPS (e.g., GitHub Pages)
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
