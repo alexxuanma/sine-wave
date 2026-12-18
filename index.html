@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="正弦波" />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE60lEQVR42u3dO1IrMRCFYTNFRuDQa2AHBOSsmZyAHdw1ELKDG7jKRfk549GjW/5OBJQ9VtF/n25pJM/Ty3a3ITqnyb+AwEHgIHAQOAgcBA4CB4GDwEHgIAIHgYPW67n7CHZf/4Thkn7eXzt++lOXW/aASAFKUzgwkYuSFnBcZ+L34028L2n7+d2RkupwnCUDEKVAqcpHRThOscBEJUoqIVILjiMyYFEbkRp8lIcDFsMgMiEjtY7+w2XngyWd4+/IYNHRQkr5x4SM8SyklH9MyMBHRTiQMSofEzLwUb3nQEbYKUwfOA5gIiMsH2vMY1pPBgXX3ZGaCkJKgxWXaSWMyBi4uExryKCxi8tUBEwasrjYfU7l4NBtPE7nwTkIHFQbDjXloSoL5yBwEDioDxwajkdrOzgHgYPAQeAgcBA4CBwEDhpFz+lGfOWbkKzOPaJz7IHYfn5f/46swwuuv4zGgWNpvPHxEGVlZYD3b1drBnSOUqnPQkaDo2xE8TEOHDViiY8R4KgXRXzkhqN2/PAx2lSWTGWXpfXRBHXRKojJbTLnmB/d34+30+ie/aPi8lhl5ToBLGFAOGam8pzYz+SDeeSA41KcjsI83xVmvhEficvKvnPch3ZpvTi86/fjDQQjzFYuJfd9nQQs0jvH2fjV6CvPXhM9ceG4FJs1BWVpccFHxLJyc09XEQuZU1wsi+VrSAkca1csml0HHFH60LIRvXllnUf0qeyh9lcKVdWLg6N6K1pvS/DNzlRbqiGlwHDcdPV66XvzyipOaOeobewKR1w44qcm8wjqHG3SmnlEhCNLUjKPcM7RMqGZRyw4cqUj8wjkHO1TmXlEgSNjIjKPEM7RK4kTrYn1GskkBYMPvuMXFU0NEvRKjvat/bk6j/Z8TM3CoAdMx8fUOFPr7egZsvM4/fT9Nya2GdXUJR7RXISrxZqtxInHnH1AAYtIg1HZ7EPgyNZ5dNwVBY7cbUeb0YIj4jQyyMohOPKZR7NxgiNcQse54QCOZObRcoTgiJXWoe5TgiOTeTQeGzgCJXe07Q3guCdBuzzXob2lgSNElsfcEgWOHJ1Hl/GAo3+6h91JCY5Vybo+rnOu0MvGwEHgCGkekW0DHD2bj/iHNsARetrS99PB0ae4BC8o4OhWXLKcAgRHSXufE/WCj6UCx1B8JCIDHE3rS7oz5eCoMnc4OrG46ABjnNs64FjMx9IH2K58ZC44xpyVVH0xOHIXl6ovBscIfCQlAxydZ7aRyQBHiFwPu98dHJ3jGvkkxLMAF4nuHRON+KfrOEdJRG4uVBR5mDI4Ri4xWY7zKys5Jrqcg8BB4CBwEDgIHETgIHBQGzh+3l/3P3j+WUYdonaII+cgZYXAQXHh0HY8TsPBOQgc1AYOleVBagrnoGpwMI9EttEIjqXuRBF0R9SmlZ/EPIbsNor1HPgYr6CshUNxGbigFHAOxWXUglJ4KouPkQpKGTj+gomPaGSsLP0FnAMfQ5JRrKzgYzwySvYc+BiMjM1m8/Sy3RUc4u7r399fhzlSnKj9LLjEUPjG29HIWEheMso7BwsZA4u6cJzyAZFKWGyqrVZXhOMSIigpxcSm8k2M6nBc4gModwPRhoxGcMykhO7r+geBAyUpmOgMB1DCAhELDgoru88JHAQOAgeBg8BB4CBwEDgIHAQOInDQfP0HwMBo220ENbAAAAAASUVORK5CYII=" />
+  <title>正弦波信号发生器 · Sine Wave Generator (dBFS)</title>
+  <style>
+    :root {
+      --bg-app: #0b0f17;
+      --bg-panel: #131a26;
+      --bg-panel-elevated: #1a2333;
+      --bg-inset: #090d14;
+      --border: #253147;
+      --border-strong: #354666;
+      --text-primary: #eef2f9;
+      --text-secondary: #92a1ba;
+      --text-muted: #64748b;
+      --accent-cyan: #22d3ee;
+      --accent-cyan-dim: rgba(34, 211, 238, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-dim: rgba(245, 158, 11, 0.16);
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top center, #141d2e 0%, var(--bg-app) 70%);
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow-x: hidden;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
+    }
+
+    .app-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .led.active {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 7px var(--accent-emerald);
+    }
+
+    .led.muted {
+      background: var(--accent-amber);
+      box-shadow: 0 0 7px var(--accent-amber);
+    }
+
+    .transport-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-play {
+      background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+      border-color: #22d3ee;
+      color: #04131c;
+      min-width: 92px;
+    }
+
+    .btn-play.playing {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      border-color: #fb7185;
+      color: #ffffff;
+    }
+
+    .btn-mute.muted {
+      background: var(--accent-amber-dim);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    /* Compact Readout + Oscilloscope */
+    .monitor-strip {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: stretch;
+    }
+
+    .readout-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .readout-pair {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .readout-freq {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1.1;
+    }
+
+    .readout-amp {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      line-height: 1.1;
+    }
+
+    .readout-amp.clip-warn {
+      color: var(--accent-rose);
+    }
+
+    .readout-unit {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    .readout-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 5px;
+    }
+
+    .scope-wrap {
+      position: relative;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 76px;
+    }
+
+    #scopeCanvas {
+      width: 100%;
+      height: 100%;
+      min-height: 76px;
+      display: block;
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-panel-elevated);
+      color: var(--accent-cyan);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Main 2-Column Workspace: Frequency (Left) | Amplitude dBFS (Right) */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      height: 276px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .card-tag.amber {
+      background: var(--accent-amber-dim);
+      color: var(--accent-amber);
+    }
+
+    /* Rotary Knob */
+    .knob-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .knob-container {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .knob-container:active {
+      cursor: grabbing;
+    }
+
+    .knob-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .knob-minmax {
+      width: 132px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: -10px;
+    }
+
+    /* Auto Sweep Fields inside Left Card */
+    .sweep-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--accent-cyan);
+    }
+
+    .input-group input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 6px 8px;
+      outline: none;
+    }
+
+    .input-suffix {
+      padding: 0 8px 0 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .progress-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #141c2b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee, #10b981);
+      border-radius: 999px;
+      transition: width 0.04s linear;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-cyan-dim);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .chip.amber:hover,
+    .chip.amber.active {
+      background: var(--accent-amber-dim);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 8px;
+      }
+      .app-shell {
+        gap: 8px;
+      }
+      .top-bar {
+        padding: 8px 10px;
+      }
+      .brand h1 {
+        font-size: 0.88rem;
+      }
+      .monitor-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 8px 10px;
+      }
+      .scope-wrap, #scopeCanvas {
+        min-height: 56px;
+      }
+      .readout-freq {
+        font-size: 1.4rem;
+      }
+      .readout-amp {
+        font-size: 1.15rem;
+      }
+      .controls-grid {
+        gap: 8px;
+      }
+      .card {
+        padding: 11px 10px;
+        height: 248px;
+      }
+      .knob-container {
+        width: 118px;
+        height: 118px;
+      }
+      .knob-minmax {
+        width: 112px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Transport -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 0" />
+          </svg>
+        </div>
+        <h1>正弦波发生器</h1>
+        <div class="badge" id="statusBadge">
+          <span class="led" id="statusLed"></span>
+          <span id="statusText">待机</span>
+        </div>
+      </div>
+
+      <div class="transport-actions">
+        <button type="button" class="btn btn-mute" id="btnMute" title="静音 / 取消静音 (M)">
+          <span id="muteBtnText">静音</span>
+        </button>
+        <button type="button" class="btn btn-play" id="btnPlay" title="开始或停止播放 (空格)">
+          <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="playBtnText">开始播放</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Readout + Oscilloscope -->
+    <section class="monitor-strip" aria-label="实时信号监测">
+      <div class="readout-box">
+        <div class="readout-pair">
+          <div class="readout-freq">
+            <span id="freqDisplay">1000.0</span><span class="readout-unit" id="freqUnit">Hz</span>
+          </div>
+          <div class="readout-amp" id="ampDisplay">-20.0<span class="readout-unit">dBFS</span></div>
+        </div>
+        <div class="readout-meta">
+          <span id="activeModeLabel">手动扫频</span>
+          <span id="linearPeakText">峰值 0.1000 FS</span>
+          <span id="sampleRateBadge">Fs: --</span>
+        </div>
+      </div>
+      <div class="scope-wrap">
+        <canvas id="scopeCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Mode Switch -->
+    <nav class="mode-switch" role="tablist" aria-label="扫频模式">
+      <button type="button" class="mode-btn active" id="tabManual" role="tab" aria-selected="true">手动扫频</button>
+      <button type="button" class="mode-btn" id="tabAuto" role="tab" aria-selected="false">自动扫频（对数循环）</button>
+    </nav>
+
+    <!-- Main 2-Column Controls: Frequency (Conditional) | Amplitude (dBFS Knob) -->
+    <main class="controls-grid">
+      <!-- Left Card: Frequency -->
+      <section class="card" aria-label="频率控制">
+        <!-- Manual Mode: Rotary Knob Only -->
+        <div id="manualFreqView" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%;">
+          <div class="card-header">
+            <span class="card-title">频率旋钮</span>
+            <span class="card-tag">LOG Hz</span>
+          </div>
+
+          <div class="knob-stage">
+            <div class="knob-container" id="freqKnob" role="slider" tabindex="0" aria-label="手动频率调节旋钮" aria-valuemin="20" aria-valuemax="20000" aria-valuenow="1000">
+              <svg class="knob-svg" viewBox="0 0 200 200">
+                <defs>
+                  <radialGradient id="knobBodyGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#32415c" />
+                    <stop offset="60%" stop-color="#1b2436" />
+                    <stop offset="100%" stop-color="#0f1623" />
+                  </radialGradient>
+                </defs>
+                <path id="freqTrackBg" d="" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" />
+                <path id="freqTrackVal" d="" fill="none" stroke="#22d3ee" stroke-width="11" stroke-linecap="round" />
+                <circle cx="100" cy="100" r="62" fill="#0d131f" stroke="#334155" stroke-width="2" />
+                <g id="freqKnobDial" transform="rotate(0 100 100)">
+                  <circle cx="100" cy="100" r="56" fill="url(#knobBodyGrad)" stroke="#475569" stroke-width="1.5" />
+                  <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5" />
+                  <line x1="100" y1="50" x2="100" y2="69" stroke="#22d3ee" stroke-width="4.5" stroke-linecap="round" />
+                  <circle cx="100" cy="54" r="2.5" fill="#e0f2fe" />
+                </g>
+              </svg>
+            </div>
+            <div class="knob-minmax">
+              <span>20Hz</span>
+              <span>20kHz</span>
+            </div>
+          </div>
+
+          <div class="chip-row" id="freqPresetChips">
+            <button type="button" class="chip" data-freq="100">100</button>
+            <button type="button" class="chip active" data-freq="1000">1k</button>
+            <button type="button" class="chip" data-freq="4000">4k</button>
+            <button type="button" class="chip" data-freq="10000">10k</button>
+          </div>
+        </div>
+
+        <!-- Auto Mode: Frequency Input Boxes Only -->
+        <div id="autoFreqView" class="hidden" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%;">
+          <div class="card-header">
+            <span class="card-title">自动扫频参数</span>
+            <span class="card-tag" id="sweepRateText">1.00 oct/s</span>
+          </div>
+
+          <div class="sweep-form">
+            <div class="field">
+              <label for="f1Input" title="起始频率 f1">起点 f1</label>
+              <div class="input-group">
+                <input type="number" id="f1Input" min="1" max="22000" step="1" value="20" />
+                <span class="input-suffix">Hz</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f2Input" title="终止频率 f2">终点 f2</label>
+              <div class="input-group">
+                <input type="number" id="f2Input" min="1" max="22000" step="1" value="20000" />
+                <span class="input-suffix">Hz</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="durationInput" title="扫频周期 T">周期 T</label>
+              <div class="input-group">
+                <input type="number" id="durationInput" min="0.5" max="120" step="0.5" value="10" />
+                <span class="input-suffix">s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span id="sweepProgressLabel">0.0%</span>
+              <span id="sweepCycleLabel">循环 0 次</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="sweepProgressBar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Input Amplitude (dBFS Rotary Knob) -->
+      <section class="card" aria-label="输入幅度控制">
+        <div class="card-header">
+          <span class="card-title">输入幅度</span>
+          <span class="card-tag amber">dBFS</span>
+        </div>
+
+        <div class="knob-stage">
+          <div class="knob-container" id="ampKnob" role="slider" tabindex="0" aria-label="输入幅度调节旋钮 (dBFS)" aria-valuemin="-80" aria-valuemax="0" aria-valuenow="-20">
+            <svg class="knob-svg" viewBox="0 0 200 200">
+              <path id="ampTrackBg" d="" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" />
+              <path id="ampTrackVal" d="" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="62" fill="#0d131f" stroke="#334155" stroke-width="2" />
+              <g id="ampKnobDial" transform="rotate(0 100 100)">
+                <circle cx="100" cy="100" r="56" fill="url(#knobBodyGrad)" stroke="#475569" stroke-width="1.5" />
+                <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5" />
+                <line x1="100" y1="50" x2="100" y2="69" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="100" cy="54" r="2.5" fill="#fef3c7" />
+              </g>
+            </svg>
+          </div>
+          <div class="knob-minmax">
+            <span>-80dB</span>
+            <span>0dBFS</span>
+          </div>
+        </div>
+
+        <div class="chip-row" id="ampPresetChips">
+          <button type="button" class="chip amber" data-dbfs="-40">-40</button>
+          <button type="button" class="chip amber active" data-dbfs="-20">-20</button>
+          <button type="button" class="chip amber" data-dbfs="-6">-6</button>
+          <button type="button" class="chip amber" data-dbfs="0">0dB</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // State
+      // ==========================================
+      const state = {
+        mode: 'manual',
+        isPlaying: false,
+        isMuted: false,
+        manualFreq: 1000.0,
+        knobMinFreq: 20,
+        knobMaxFreq: 20000,
+        f1: 20,
+        f2: 20000,
+        duration: 10.0,
+        sweepStartTime: 0,
+        sweepElapsed: 0,
+        sweepCycles: 0,
+        currentFreq: 1000.0,
+        dbfs: -20.0,
+        minDbfs: -80.0,
+        maxDbfs: 0.0,
+        audioCtx: null,
+        osc: null,
+        ampGain: null,
+        gateGain: null,
+        analyser: null,
+        rafId: null
+      };
+
+      // ==========================================
+      // DOM Elements
+      // ==========================================
+      const el = {
+        statusLed: document.getElementById('statusLed'),
+        statusText: document.getElementById('statusText'),
+        sampleRateBadge: document.getElementById('sampleRateBadge'),
+        activeModeLabel: document.getElementById('activeModeLabel'),
+        freqDisplay: document.getElementById('freqDisplay'),
+        freqUnit: document.getElementById('freqUnit'),
+        ampDisplay: document.getElementById('ampDisplay'),
+        linearPeakText: document.getElementById('linearPeakText'),
+        scopeCanvas: document.getElementById('scopeCanvas'),
+        tabManual: document.getElementById('tabManual'),
+        tabAuto: document.getElementById('tabAuto'),
+        manualFreqView: document.getElementById('manualFreqView'),
+        autoFreqView: document.getElementById('autoFreqView'),
+        btnPlay: document.getElementById('btnPlay'),
+        playIcon: document.getElementById('playIcon'),
+        playBtnText: document.getElementById('playBtnText'),
+        btnMute: document.getElementById('btnMute'),
+        muteBtnText: document.getElementById('muteBtnText'),
+        freqKnob: document.getElementById('freqKnob'),
+        freqTrackBg: document.getElementById('freqTrackBg'),
+        freqTrackVal: document.getElementById('freqTrackVal'),
+        freqKnobDial: document.getElementById('freqKnobDial'),
+        freqPresetChips: document.getElementById('freqPresetChips'),
+        f1Input: document.getElementById('f1Input'),
+        f2Input: document.getElementById('f2Input'),
+        durationInput: document.getElementById('durationInput'),
+        sweepRateText: document.getElementById('sweepRateText'),
+        sweepProgressLabel: document.getElementById('sweepProgressLabel'),
+        sweepCycleLabel: document.getElementById('sweepCycleLabel'),
+        sweepProgressBar: document.getElementById('sweepProgressBar'),
+        ampKnob: document.getElementById('ampKnob'),
+        ampTrackBg: document.getElementById('ampTrackBg'),
+        ampTrackVal: document.getElementById('ampTrackVal'),
+        ampKnobDial: document.getElementById('ampKnobDial'),
+        ampPresetChips: document.getElementById('ampPresetChips')
+      };
+
+      // ==========================================
+      // Helpers & Math
+      // ==========================================
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function dbfsToLinear(dbfs) {
+        if (dbfs <= -80) return Math.pow(10, -80 / 20);
+        return Math.pow(10, dbfs / 20);
+      }
+
+      function getMaxSafeFreq() {
+        if (state.audioCtx && state.audioCtx.sampleRate) {
+          return Math.min(22000, Math.floor(state.audioCtx.sampleRate * 0.48));
+        }
+        return 22000;
+      }
+
+      function formatFreqDisplay(hz) {
+        if (hz >= 10000) {
+          return { val: (hz / 1000).toFixed(3), unit: 'kHz' };
+        }
+        return { val: hz.toFixed(1), unit: 'Hz' };
+      }
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function describeArc(cx, cy, r, startAngle, endAngle) {
+        const start = polarToCartesian(cx, cy, r, startAngle);
+        const end = polarToCartesian(cx, cy, r, endAngle);
+        const diff = endAngle - startAngle;
+        if (Math.abs(diff) < 0.01) return '';
+        const largeArcFlag = Math.abs(diff) > 180 ? '1' : '0';
+        const sweepFlag = diff > 0 ? '1' : '0';
+        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} ${sweepFlag} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+      }
+
+      function freqToNorm(freq, minF, maxF) {
+        const clamped = clamp(freq, minF, maxF);
+        return (Math.log(clamped) - Math.log(minF)) / (Math.log(maxF) - Math.log(minF));
+      }
+
+      function normToFreq(norm, minF, maxF) {
+        return minF * Math.pow(maxF / minF, clamp(norm, 0, 1));
+      }
+
+      // ==========================================
+      // Audio Engine (Web Audio API + iOS Unlock)
+      // ==========================================
+      let iosUnlockAudioEl = null;
+      const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+      function unlockIosAudioSession() {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (e) {}
+
+        try {
+          if (!iosUnlockAudioEl) {
+            iosUnlockAudioEl = document.createElement('audio');
+            iosUnlockAudioEl.setAttribute('playsinline', '');
+            iosUnlockAudioEl.setAttribute('webkit-playsinline', '');
+            iosUnlockAudioEl.preload = 'auto';
+            iosUnlockAudioEl.src = SILENT_WAV_URI;
+          }
+          const p = iosUnlockAudioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      }
+
+      function ensureAudioContext() {
+        unlockIosAudioSession();
+        if (!state.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioContextClass();
+          state.analyser = state.audioCtx.createAnalyser();
+          state.analyser.fftSize = 2048;
+          state.analyser.smoothingTimeConstant = 0;
+
+          state.ampGain = state.audioCtx.createGain();
+          state.gateGain = state.audioCtx.createGain();
+          state.gateGain.gain.setValueAtTime(0, state.audioCtx.currentTime);
+
+          state.ampGain.connect(state.gateGain);
+          state.gateGain.connect(state.analyser);
+          state.analyser.connect(state.audioCtx.destination);
+
+          state.audioCtx.addEventListener('statechange', () => {
+            if (state.audioCtx && state.audioCtx.sampleRate) {
+              el.sampleRateBadge.textContent = `Fs:${(state.audioCtx.sampleRate / 1000).toFixed(0)}k`;
+            }
+            updateTransportUI();
+          });
+
+          el.sampleRateBadge.textContent = `Fs:${(state.audioCtx.sampleRate / 1000).toFixed(0)}k`;
+        }
+
+        try {
+          const emptyBuf = state.audioCtx.createBuffer(1, 1, state.audioCtx.sampleRate || 44100);
+          const srcNode = state.audioCtx.createBufferSource();
+          srcNode.buffer = emptyBuf;
+          srcNode.connect(state.audioCtx.destination);
+          srcNode.start(0);
+        } catch (e) {}
+
+        if (state.audioCtx.state !== 'running') {
+          return state.audioCtx.resume().catch(() => {});
+        }
+        return Promise.resolve();
+      }
+
+      function applyGainSmooth() {
+        if (!state.audioCtx || !state.ampGain) return;
+        const now = state.audioCtx.currentTime;
+        const target = state.isMuted ? 0 : dbfsToLinear(state.dbfs);
+        state.ampGain.gain.cancelScheduledValues(now);
+        state.ampGain.gain.setTargetAtTime(target, now, 0.012);
+      }
+
+      function applyFrequencySmooth(freq) {
+        if (!state.audioCtx || !state.osc) return;
+        const now = state.audioCtx.currentTime;
+        const safeFreq = clamp(freq, 1, getMaxSafeFreq());
+        state.osc.frequency.cancelScheduledValues(now);
+        state.osc.frequency.setTargetAtTime(safeFreq, now, 0.008);
+      }
+
+      function startPlayback() {
+        const resumePromise = ensureAudioContext();
+        const now = state.audioCtx.currentTime;
+
+        if (state.osc) {
+          try { state.osc.stop(); state.osc.disconnect(); } catch (e) {}
+          state.osc = null;
+        }
+
+        state.osc = state.audioCtx.createOscillator();
+        state.osc.type = 'sine';
+
+        if (state.mode === 'auto') {
+          state.sweepStartTime = now - state.sweepElapsed;
+          state.currentFreq = computeAutoSweepFreq(state.sweepElapsed);
+        } else {
+          state.currentFreq = state.manualFreq;
+        }
+
+        state.osc.frequency.setValueAtTime(clamp(state.currentFreq, 1, getMaxSafeFreq()), now);
+        state.osc.connect(state.ampGain);
+
+        const targetAmp = state.isMuted ? 0 : dbfsToLinear(state.dbfs);
+        state.ampGain.gain.cancelScheduledValues(now);
+        state.ampGain.gain.setValueAtTime(targetAmp, now);
+
+        state.gateGain.gain.cancelScheduledValues(now);
+        state.gateGain.gain.setValueAtTime(0, now);
+        state.gateGain.gain.setTargetAtTime(1.0, now, 0.008);
+
+        state.osc.start();
+        state.isPlaying = true;
+        updateTransportUI();
+
+        if (resumePromise && typeof resumePromise.then === 'function') {
+          resumePromise.then(() => {
+            if (!state.isPlaying || !state.audioCtx) return;
+            const t = state.audioCtx.currentTime;
+            if (state.mode === 'auto') {
+              state.sweepStartTime = t - state.sweepElapsed;
+            }
+            state.gateGain.gain.cancelScheduledValues(t);
+            state.gateGain.gain.setTargetAtTime(1.0, t, 0.008);
+            updateTransportUI();
+          });
+        }
+      }
+
+      function stopPlayback() {
+        if (!state.isPlaying || !state.audioCtx) return;
+        const now = state.audioCtx.currentTime;
+
+        state.gateGain.gain.cancelScheduledValues(now);
+        state.gateGain.gain.setTargetAtTime(0, now, 0.006);
+
+        const oscToStop = state.osc;
+        state.osc = null;
+        setTimeout(() => {
+          if (oscToStop) {
+            try { oscToStop.stop(); oscToStop.disconnect(); } catch (e) {}
+          }
+        }, 35);
+
+        state.isPlaying = false;
+        updateTransportUI();
+      }
+
+      function computeAutoSweepFreq(elapsedInCycle) {
+        const f1 = clamp(state.f1, 1, getMaxSafeFreq());
+        const f2 = clamp(state.f2, 1, getMaxSafeFreq());
+        const T = Math.max(0.5, state.duration);
+        const ratio = clamp(elapsedInCycle / T, 0, 1);
+        return f1 * Math.pow(f2 / f1, ratio);
+      }
+
+      // ==========================================
+      // UI Rendering & Sync
+      // ==========================================
+      function initStaticArcs() {
+        const bgPath = describeArc(100, 100, 78, -135, 135);
+        el.freqTrackBg.setAttribute('d', bgPath);
+        el.ampTrackBg.setAttribute('d', bgPath);
+      }
+
+      function updateReadouts() {
+        const fmt = formatFreqDisplay(state.currentFreq);
+        el.freqDisplay.textContent = fmt.val;
+        el.freqUnit.textContent = fmt.unit;
+
+        const dbfsStr = state.dbfs.toFixed(1);
+        el.ampDisplay.innerHTML = `${dbfsStr}<span class="readout-unit">dBFS</span>`;
+        el.ampDisplay.classList.toggle('clip-warn', state.dbfs > -3.0);
+
+        const peak = dbfsToLinear(state.dbfs);
+        el.linearPeakText.textContent = `峰值 ${peak.toFixed(4)} FS`;
+      }
+
+      function updateFreqKnobUI() {
+        const norm = freqToNorm(state.manualFreq, state.knobMinFreq, state.knobMaxFreq);
+        const angle = -135 + norm * 270;
+        el.freqKnobDial.setAttribute('transform', `rotate(${angle.toFixed(2)} 100 100)`);
+        el.freqTrackVal.setAttribute('d', describeArc(100, 100, 78, -135, angle));
+        el.freqKnob.setAttribute('aria-valuenow', state.manualFreq.toFixed(1));
+
+        const chips = el.freqPresetChips.querySelectorAll('.chip');
+        chips.forEach((c) => {
+          const cf = parseFloat(c.dataset.freq);
+          c.classList.toggle('active', Math.abs(cf - state.manualFreq) < 0.2);
+        });
+      }
+
+      function updateAmpKnobUI() {
+        const norm = clamp((state.dbfs - state.minDbfs) / (state.maxDbfs - state.minDbfs), 0, 1);
+        const angle = -135 + norm * 270;
+        el.ampKnobDial.setAttribute('transform', `rotate(${angle.toFixed(2)} 100 100)`);
+        el.ampTrackVal.setAttribute('d', describeArc(100, 100, 78, -135, angle));
+        el.ampTrackVal.setAttribute('stroke', state.dbfs > -3.0 ? '#f43f5e' : '#f59e0b');
+        el.ampKnob.setAttribute('aria-valuenow', state.dbfs.toFixed(1));
+
+        const chips = el.ampPresetChips.querySelectorAll('.chip');
+        chips.forEach((c) => {
+          const val = parseFloat(c.dataset.dbfs);
+          c.classList.toggle('active', Math.abs(val - state.dbfs) < 0.05);
+        });
+      }
+
+      function updateSweepMetaUI() {
+        const f1 = Math.max(1, state.f1);
+        const f2 = Math.max(1, state.f2);
+        const T = Math.max(0.5, state.duration);
+        const rate = Math.abs(Math.log2(f2 / f1)) / T;
+
+        el.sweepRateText.textContent = `${rate.toFixed(2)} oct/s`;
+        const progress = clamp((state.sweepElapsed / T) * 100, 0, 100);
+        el.sweepProgressBar.style.width = `${progress.toFixed(2)}%`;
+        el.sweepProgressLabel.textContent = `${progress.toFixed(1)}%`;
+        el.sweepCycleLabel.textContent = `循环 ${state.sweepCycles} 次`;
+      }
+
+      function updateTransportUI() {
+        el.btnPlay.classList.toggle('playing', state.isPlaying);
+        el.playBtnText.textContent = state.isPlaying ? '停止' : '开始播放';
+        el.playIcon.innerHTML = state.isPlaying
+          ? '<rect x="5" y="5" width="14" height="14" rx="2"/>'
+          : '<polygon points="6 4 20 12 6 20 6 4"/>';
+
+        el.btnMute.classList.toggle('muted', state.isMuted);
+        el.muteBtnText.textContent = state.isMuted ? '已静音' : '静音';
+
+        el.statusLed.className = 'led';
+        if (state.isPlaying && state.audioCtx && state.audioCtx.state !== 'running') {
+          el.statusLed.classList.add('muted');
+          el.statusText.textContent = '唤醒中';
+        } else if (state.isPlaying && state.isMuted) {
+          el.statusLed.classList.add('muted');
+          el.statusText.textContent = '静音';
+        } else if (state.isPlaying) {
+          el.statusLed.classList.add('active');
+          el.statusText.textContent = state.mode === 'auto' ? '扫频中' : '输出中';
+        } else {
+          el.statusText.textContent = '待机';
+        }
+
+        el.activeModeLabel.textContent = state.mode === 'auto' ? '自动对数循环' : '手动旋钮扫频';
+      }
+
+      // ==========================================
+      // Setters
+      // ==========================================
+      function setManualFreq(freq) {
+        const clamped = clamp(freq, 1, getMaxSafeFreq());
+        state.manualFreq = clamped;
+        if (state.mode === 'manual') {
+          state.currentFreq = clamped;
+          if (state.isPlaying) applyFrequencySmooth(clamped);
+        }
+        updateFreqKnobUI();
+        updateReadouts();
+      }
+
+      function setDbfs(val) {
+        const clamped = Math.round(clamp(val, state.minDbfs, state.maxDbfs) * 10) / 10;
+        state.dbfs = clamped;
+        if (state.isPlaying) applyGainSmooth();
+        updateAmpKnobUI();
+        updateReadouts();
+      }
+
+      function setMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+
+        const isManual = newMode === 'manual';
+        el.tabManual.classList.toggle('active', isManual);
+        el.tabManual.setAttribute('aria-selected', String(isManual));
+        el.tabAuto.classList.toggle('active', !isManual);
+        el.tabAuto.setAttribute('aria-selected', String(!isManual));
+
+        el.manualFreqView.classList.toggle('hidden', !isManual);
+        el.autoFreqView.classList.toggle('hidden', isManual);
+
+        if (isManual) {
+          state.currentFreq = state.manualFreq;
+          if (state.isPlaying) applyFrequencySmooth(state.manualFreq);
+        } else {
+          state.sweepElapsed = 0;
+          state.sweepCycles = 0;
+          if (state.audioCtx) state.sweepStartTime = state.audioCtx.currentTime;
+          state.currentFreq = computeAutoSweepFreq(0);
+          if (state.isPlaying) applyFrequencySmooth(state.currentFreq);
+          updateSweepMetaUI();
+        }
+
+        updateTransportUI();
+        updateReadouts();
+      }
+
+      // ==========================================
+      // Rotary Knob Interaction (True Circular Angle Tracking)
+      // ==========================================
+      function bindRotaryKnob(element, { getNorm, setNorm, onStep }) {
+        let dragging = false;
+        let lastAngle = null;
+        let centerX = 0;
+        let centerY = 0;
+        const SWEEP_RAD = (270 * Math.PI) / 180;
+        const CENTER_DEADZONE_PX = 10;
+
+        function getPointerAngle(clientX, clientY) {
+          const dx = clientX - centerX;
+          const dy = clientY - centerY;
+          if (Math.hypot(dx, dy) < CENTER_DEADZONE_PX) return null;
+          return Math.atan2(dy, dx);
+        }
+
+        element.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          dragging = true;
+          const rect = element.getBoundingClientRect();
+          centerX = rect.left + rect.width / 2;
+          centerY = rect.top + rect.height / 2;
+          lastAngle = getPointerAngle(e.clientX, e.clientY);
+          try { element.setPointerCapture(e.pointerId); } catch (err) {}
+          element.focus();
+        });
+
+        element.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          e.preventDefault();
+          const angle = getPointerAngle(e.clientX, e.clientY);
+          if (angle === null) return;
+          if (lastAngle === null) {
+            lastAngle = angle;
+            return;
+          }
+          let delta = angle - lastAngle;
+          if (delta > Math.PI) delta -= 2 * Math.PI;
+          if (delta < -Math.PI) delta += 2 * Math.PI;
+          lastAngle = angle;
+
+          const fineFactor = e.shiftKey ? 0.25 : 1.0;
+          const nextNorm = clamp(getNorm() + (delta / SWEEP_RAD) * fineFactor, 0, 1);
+          setNorm(nextNorm);
+        });
+
+        element.addEventListener('touchmove', (e) => {
+          if (dragging) e.preventDefault();
+        }, { passive: false });
+
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          lastAngle = null;
+          try { element.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+
+        element.addEventListener('pointerup', endDrag);
+        element.addEventListener('pointercancel', endDrag);
+
+        element.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const dir = e.deltaY < 0 ? 1 : -1;
+          const step = e.shiftKey ? 0.002 : 0.015;
+          setNorm(clamp(getNorm() + dir * step, 0, 1));
+        }, { passive: false });
+
+        element.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            onStep(e.shiftKey ? 0.002 : 0.015);
+          } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            onStep(e.shiftKey ? -0.002 : -0.015);
+          }
+        });
+      }
+
+      bindRotaryKnob(el.freqKnob, {
+        getNorm: () => freqToNorm(state.manualFreq, state.knobMinFreq, state.knobMaxFreq),
+        setNorm: (n) => setManualFreq(normToFreq(n, state.knobMinFreq, state.knobMaxFreq)),
+        onStep: (delta) => {
+          const n = clamp(freqToNorm(state.manualFreq, state.knobMinFreq, state.knobMaxFreq) + delta, 0, 1);
+          setManualFreq(normToFreq(n, state.knobMinFreq, state.knobMaxFreq));
+        }
+      });
+
+      bindRotaryKnob(el.ampKnob, {
+        getNorm: () => (state.dbfs - state.minDbfs) / (state.maxDbfs - state.minDbfs),
+        setNorm: (n) => setDbfs(state.minDbfs + n * (state.maxDbfs - state.minDbfs)),
+        onStep: (delta) => {
+          const stepDb = Math.abs(delta) < 0.01 ? (delta > 0 ? 0.1 : -0.1) : (delta > 0 ? 1.0 : -1.0);
+          setDbfs(state.dbfs + stepDb);
+        }
+      });
+
+      // ==========================================
+      // Oscilloscope & Animation Loop
+      // ==========================================
+      const scopeCtx = el.scopeCanvas.getContext('2d');
+      let timeData = new Float32Array(2048);
+
+      function resizeScope() {
+        const rect = el.scopeCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.scopeCanvas.width = Math.max(180, Math.floor(rect.width * dpr));
+        el.scopeCanvas.height = Math.max(56, Math.floor(rect.height * dpr));
+      }
+
+      function drawScope() {
+        const w = el.scopeCanvas.width;
+        const h = el.scopeCanvas.height;
+        const midY = h / 2;
+
+        scopeCtx.clearRect(0, 0, w, h);
+
+        scopeCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        scopeCtx.lineWidth = 1;
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, midY);
+        scopeCtx.lineTo(w, midY);
+        for (let i = 1; i < 6; i++) {
+          const x = (w * i) / 6;
+          scopeCtx.moveTo(x, 0);
+          scopeCtx.lineTo(x, h);
+        }
+        scopeCtx.stroke();
+
+        scopeCtx.beginPath();
+        const isLive = state.isPlaying && state.analyser && !state.isMuted;
+
+        if (isLive) {
+          if (timeData.length !== state.analyser.fftSize) {
+            timeData = new Float32Array(state.analyser.fftSize);
+          }
+          state.analyser.getFloatTimeDomainData(timeData);
+
+          let triggerIdx = 0;
+          for (let i = 1; i < timeData.length / 2; i++) {
+            if (timeData[i - 1] <= 0 && timeData[i] > 0) {
+              triggerIdx = i;
+              break;
+            }
+          }
+
+          const samplesToShow = Math.min(512, timeData.length - triggerIdx);
+          const peakScale = h * 0.42;
+          for (let i = 0; i < samplesToShow; i++) {
+            const x = (i / (samplesToShow - 1)) * w;
+            const y = midY - timeData[triggerIdx + i] * peakScale;
+            if (i === 0) scopeCtx.moveTo(x, y);
+            else scopeCtx.lineTo(x, y);
+          }
+          scopeCtx.strokeStyle = state.dbfs > -3.0 ? '#f43f5e' : '#22d3ee';
+          scopeCtx.lineWidth = 2.0;
+          scopeCtx.stroke();
+        } else {
+          const amp = state.isMuted ? 0 : dbfsToLinear(state.dbfs);
+          const visualCycles = clamp(Math.log10(Math.max(10, state.currentFreq)) * 1.4, 1.5, 7);
+          const peakScale = h * 0.42 * amp;
+          for (let i = 0; i <= 160; i++) {
+            const t = i / 160;
+            const x = t * w;
+            const y = midY - Math.sin(t * Math.PI * 2 * visualCycles) * peakScale;
+            if (i === 0) scopeCtx.moveTo(x, y);
+            else scopeCtx.lineTo(x, y);
+          }
+          scopeCtx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+          scopeCtx.lineWidth = 1.5;
+          scopeCtx.stroke();
+        }
+      }
+
+      function mainLoop() {
+        if (state.isPlaying && state.mode === 'auto' && state.audioCtx && state.osc) {
+          const now = state.audioCtx.currentTime;
+          const totalElapsed = Math.max(0, now - state.sweepStartTime);
+          const T = Math.max(0.5, state.duration);
+          const cycles = Math.floor(totalElapsed / T);
+          const elapsedInCycle = totalElapsed - cycles * T;
+
+          state.sweepCycles = cycles;
+          state.sweepElapsed = elapsedInCycle;
+
+          const nextFreq = computeAutoSweepFreq(elapsedInCycle);
+          state.currentFreq = nextFreq;
+          state.osc.frequency.setValueAtTime(clamp(nextFreq, 1, getMaxSafeFreq()), now);
+
+          updateReadouts();
+          updateSweepMetaUI();
+        }
+
+        drawScope();
+        state.rafId = requestAnimationFrame(mainLoop);
+      }
+
+      // ==========================================
+      // Event Listeners
+      // ==========================================
+      el.tabManual.addEventListener('click', () => setMode('manual'));
+      el.tabAuto.addEventListener('click', () => setMode('auto'));
+
+      el.btnPlay.addEventListener('click', () => {
+        if (state.isPlaying) stopPlayback();
+        else startPlayback();
+      });
+
+      el.btnMute.addEventListener('click', () => {
+        state.isMuted = !state.isMuted;
+        if (state.isPlaying) applyGainSmooth();
+        updateTransportUI();
+      });
+
+      el.freqPresetChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        setManualFreq(parseFloat(btn.dataset.freq));
+      });
+
+      function syncSweepInputs() {
+        const f1Val = parseFloat(el.f1Input.value);
+        const f2Val = parseFloat(el.f2Input.value);
+        const durVal = parseFloat(el.durationInput.value);
+
+        if (Number.isFinite(f1Val)) state.f1 = clamp(f1Val, 1, getMaxSafeFreq());
+        if (Number.isFinite(f2Val)) state.f2 = clamp(f2Val, 1, getMaxSafeFreq());
+        if (Number.isFinite(durVal)) state.duration = clamp(durVal, 0.5, 120);
+
+        el.f1Input.value = state.f1;
+        el.f2Input.value = state.f2;
+        el.durationInput.value = state.duration;
+
+        if (state.mode === 'auto' && !state.isPlaying) {
+          state.currentFreq = computeAutoSweepFreq(state.sweepElapsed);
+          updateReadouts();
+        }
+        updateSweepMetaUI();
+      }
+
+      el.f1Input.addEventListener('change', syncSweepInputs);
+      el.f2Input.addEventListener('change', syncSweepInputs);
+      el.durationInput.addEventListener('change', syncSweepInputs);
+
+      el.ampPresetChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        setDbfs(parseFloat(btn.dataset.dbfs));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state.isPlaying) stopPlayback();
+          else startPlayback();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          el.btnMute.click();
+        }
+      });
+
+      window.addEventListener('resize', resizeScope);
+
+      // ==========================================
+      // Init
+      // ==========================================
+      initStaticArcs();
+      resizeScope();
+      updateFreqKnobUI();
+      updateAmpKnobUI();
+      updateSweepMetaUI();
+      updateTransportUI();
+      updateReadouts();
+      mainLoop();
+    })();
+  </script>
+</body>
+</html>
