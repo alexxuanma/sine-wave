@@ -528,6 +528,380 @@
       color: var(--accent-amber);
     }
 
+    /* Mark Anomaly Button inside Auto Sweep Card */
+    .btn-mark-anomaly {
+      width: 100%;
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(245, 158, 11, 0.16));
+      color: #fda4af;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mark-anomaly:hover {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.32), rgba(245, 158, 11, 0.24));
+      border-color: var(--accent-rose);
+      color: #fff1f2;
+    }
+
+    .btn-mark-anomaly:active {
+      transform: scale(0.98);
+    }
+
+    /* Compact sweep fields to fit Mark Anomaly button without changing card height */
+    .sweep-form {
+      gap: 5px;
+    }
+
+    .sweep-form .input-group input {
+      padding: 4px 7px;
+      font-size: 0.84rem;
+    }
+
+    .progress-box {
+      padding: 5px 8px;
+      gap: 4px;
+    }
+
+    /* Anomaly Editor & Log Panel */
+    .anomaly-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .anomaly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .anomaly-freq-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .anomaly-input {
+      width: 100%;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .anomaly-input:focus {
+      border-color: var(--accent-rose);
+    }
+
+    .anomaly-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .anomaly-btn-group {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-save-anomaly {
+      border: 1px solid #fb7185;
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-cancel-anomaly {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-inset);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Compact 1-Line Log Trigger Bar (Never grows page height!) */
+    .anomaly-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .anomaly-summary-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .anomaly-count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      white-space: nowrap;
+    }
+
+    .anomaly-latest-preview {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Full-Screen Modal Sheet for Unlimited Anomaly Records */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 90;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 16px) 10px calc(env(safe-area-inset-bottom, 0px) + 10px) 10px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 740px;
+      max-height: 78dvh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .btn-view-all {
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .btn-view-all:active {
+      transform: scale(0.97);
+    }
+
+    .btn-export-report {
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .confirm-clear-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 9px;
+      font-size: 0.78rem;
+      color: #fecdd3;
+    }
+
+    .report-preview-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .report-textarea {
+      width: 100%;
+      min-height: 140px;
+      max-height: 36dvh;
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      padding: 8px 10px;
+      resize: none;
+      outline: none;
+    }
+
+    .anomaly-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      padding-right: 2px;
+    }
+
+    .anomaly-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.8rem;
+    }
+
+    .anomaly-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .anomaly-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .anomaly-jump-btn {
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .anomaly-item-dbfs {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-amber);
+    }
+
+    .anomaly-item-time {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .anomaly-item-note {
+      color: var(--text-primary);
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .anomaly-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    .anomaly-del-btn:hover {
+      color: var(--accent-rose);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -721,6 +1095,11 @@
               <div class="progress-fill" id="sweepProgressBar"></div>
             </div>
           </div>
+
+          <button type="button" class="btn-mark-anomaly" id="btnMarkAnomaly" title="锁定当前频率并切到手动模式记录异音">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            标记此处异音
+          </button>
         </div>
       </section>
 
@@ -759,7 +1138,85 @@
         </div>
       </section>
     </main>
+
+    <!-- Anomaly Input Editor (Compact, appears when clicking Mark Anomaly) -->
+    <section class="anomaly-panel hidden" id="anomalyEditor" aria-label="记录异音">
+      <div class="anomaly-header">
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <span class="card-title">记录异音</span>
+          <span class="anomaly-freq-pill" id="anomalyFreqPill">1000.0 Hz · -20.0 dBFS</span>
+        </div>
+        <button type="button" class="chip" id="btnSyncAnomalyFreq" title="用当前手动旋钮微调后的频率更新标记点">同步当前频率</button>
+      </div>
+
+      <input type="text" class="anomaly-input" id="anomalyNoteInput" placeholder="输入异常现象（如：轻微破音、腔体共振、滋滋杂音）…" />
+
+      <div class="anomaly-actions">
+        <div class="chip-row" id="anomalyTagChips" style="justify-content: flex-start;">
+          <button type="button" class="chip" data-tag="破音">破音</button>
+          <button type="button" class="chip" data-tag="共振杂音">共振杂音</button>
+          <button type="button" class="chip" data-tag="滋滋声">滋滋声</button>
+          <button type="button" class="chip" data-tag="啸叫">啸叫</button>
+        </div>
+        <div class="anomaly-btn-group">
+          <button type="button" class="btn-cancel-anomaly" id="btnCancelAnomaly">取消</button>
+          <button type="button" class="btn-save-anomaly" id="btnSaveAnomaly">保存</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact 1-Line Saved Anomaly Bar (Never pushes layout down) -->
+    <section class="anomaly-summary-bar hidden" id="anomalyLogCard" aria-label="已记录异音入口">
+      <div class="anomaly-summary-info" id="btnOpenAnomalyModal" role="button" tabindex="0" title="点击展开查看全部异音记录">
+        <span class="anomaly-count-badge" id="anomalyCountTitle">异音 0 条</span>
+        <span class="anomaly-latest-preview" id="anomalyLatestPreview">点击展开全部记录</span>
+      </div>
+      <div style="display: flex; gap: 5px; flex-shrink: 0;">
+        <button type="button" class="btn-view-all" id="btnViewAnomalies">查看全部 ›</button>
+        <button type="button" class="btn-export-report" id="btnCopyAnomalies">整理输出</button>
+      </div>
+    </section>
   </div>
+
+  <!-- Modal Sheet for Viewing Unlimited Anomaly Records & Exporting Report -->
+  <div class="modal-backdrop hidden" id="anomalyModal" role="dialog" aria-modal="true" aria-label="全部异音记录">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <span class="card-title" id="anomalyModalTitle">全部异音记录 (0)</span>
+        <div style="display: flex; gap: 5px; align-items: center;">
+          <button type="button" class="btn-export-report" id="btnModalExportReport">整理输出</button>
+          <button type="button" class="chip" id="btnClearAnomalies">清空</button>
+          <button type="button" class="chip" id="btnCloseAnomalyModal">关闭</button>
+        </div>
+      </div>
+
+      <!-- In-page Clear Confirmation Bar (Prevents accidental deletion) -->
+      <div class="confirm-clear-bar hidden" id="confirmClearBar">
+        <span id="confirmClearText">确认清空全部异音记录？此操作不可撤销</span>
+        <div style="display: flex; gap: 6px; flex-shrink: 0;">
+          <button type="button" class="btn-cancel-anomaly" id="btnCancelClear">取消</button>
+          <button type="button" class="btn-save-anomaly" id="btnConfirmClear">确认清空</button>
+        </div>
+      </div>
+
+      <!-- Structured Anomaly Report Preview & Export Box -->
+      <div class="report-preview-box hidden" id="reportPreviewBox">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 0.78rem; font-weight: 600; color: #6ee7b7;">异音测试整理报告（已按频率从低到高排序）</span>
+          <button type="button" class="chip" id="btnCloseReportBox">返回列表</button>
+        </div>
+        <textarea class="report-textarea" id="reportTextarea" readonly></textarea>
+        <div style="display: flex; justify-content: flex-end; gap: 6px;">
+          <button type="button" class="chip" id="btnDownloadReportTxt">导出 TXT 文件</button>
+          <button type="button" class="btn-export-report" id="btnCopyReportText" style="padding: 6px 12px;">一键复制报告</button>
+        </div>
+      </div>
+
+      <div class="anomaly-list" id="anomalyList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -790,7 +1247,10 @@
         ampGain: null,
         gateGain: null,
         analyser: null,
-        rafId: null
+        rafId: null,
+        pendingAnomalyFreq: null,
+        pendingAnomalyDbfs: null,
+        anomalies: []
       };
 
       // ==========================================
@@ -831,7 +1291,37 @@
         ampTrackBg: document.getElementById('ampTrackBg'),
         ampTrackVal: document.getElementById('ampTrackVal'),
         ampKnobDial: document.getElementById('ampKnobDial'),
-        ampPresetChips: document.getElementById('ampPresetChips')
+        ampPresetChips: document.getElementById('ampPresetChips'),
+        btnMarkAnomaly: document.getElementById('btnMarkAnomaly'),
+        anomalyEditor: document.getElementById('anomalyEditor'),
+        anomalyFreqPill: document.getElementById('anomalyFreqPill'),
+        btnSyncAnomalyFreq: document.getElementById('btnSyncAnomalyFreq'),
+        anomalyNoteInput: document.getElementById('anomalyNoteInput'),
+        anomalyTagChips: document.getElementById('anomalyTagChips'),
+        btnCancelAnomaly: document.getElementById('btnCancelAnomaly'),
+        btnSaveAnomaly: document.getElementById('btnSaveAnomaly'),
+        anomalyLogCard: document.getElementById('anomalyLogCard'),
+        anomalyCountTitle: document.getElementById('anomalyCountTitle'),
+        anomalyLatestPreview: document.getElementById('anomalyLatestPreview'),
+        btnOpenAnomalyModal: document.getElementById('btnOpenAnomalyModal'),
+        btnViewAnomalies: document.getElementById('btnViewAnomalies'),
+        anomalyModal: document.getElementById('anomalyModal'),
+        anomalyModalTitle: document.getElementById('anomalyModalTitle'),
+        btnModalExportReport: document.getElementById('btnModalExportReport'),
+        btnCloseAnomalyModal: document.getElementById('btnCloseAnomalyModal'),
+        confirmClearBar: document.getElementById('confirmClearBar'),
+        confirmClearText: document.getElementById('confirmClearText'),
+        btnCancelClear: document.getElementById('btnCancelClear'),
+        btnConfirmClear: document.getElementById('btnConfirmClear'),
+        reportPreviewBox: document.getElementById('reportPreviewBox'),
+        reportTextarea: document.getElementById('reportTextarea'),
+        btnCloseReportBox: document.getElementById('btnCloseReportBox'),
+        btnCopyReportText: document.getElementById('btnCopyReportText'),
+        btnDownloadReportTxt: document.getElementById('btnDownloadReportTxt'),
+        anomalyList: document.getElementById('anomalyList'),
+        btnCopyAnomalies: document.getElementById('btnCopyAnomalies'),
+        btnClearAnomalies: document.getElementById('btnClearAnomalies'),
+        toast: document.getElementById('toast')
       };
 
       // ==========================================
@@ -1490,8 +1980,329 @@
       window.addEventListener('resize', resizeScope);
 
       // ==========================================
+      // Anomaly Logging (Rub & Buzz Markers)
+      // ==========================================
+      const STORAGE_KEY = 'sine_wave_anomalies_v1';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!el.toast) return;
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 1800);
+      }
+
+      function loadAnomalies() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.anomalies = parsed;
+          }
+        } catch (e) {}
+      }
+
+      function persistAnomalies() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.anomalies));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updatePendingAnomalyPill() {
+        if (state.pendingAnomalyFreq === null) return;
+        const fText = state.pendingAnomalyFreq >= 10000
+          ? `${(state.pendingAnomalyFreq / 1000).toFixed(3)} kHz`
+          : `${state.pendingAnomalyFreq.toFixed(1)} Hz`;
+        el.anomalyFreqPill.textContent = `${fText} · ${state.pendingAnomalyDbfs.toFixed(1)} dBFS`;
+      }
+
+      function renderAnomalies() {
+        const count = state.anomalies.length;
+        el.anomalyLogCard.classList.toggle('hidden', count === 0);
+        el.anomalyCountTitle.textContent = `已录 ${count} 条`;
+        el.anomalyModalTitle.textContent = `全部异音记录 (${count} 条)`;
+        el.btnViewAnomalies.textContent = count > 1 ? `查看全部(${count}) ›` : '查看详情 ›';
+        if (count === 0) {
+          el.anomalyList.innerHTML = '';
+          el.anomalyLatestPreview.textContent = '点击展开全部记录';
+          el.confirmClearBar.classList.add('hidden');
+          el.reportPreviewBox.classList.add('hidden');
+          el.anomalyModal.classList.add('hidden');
+          return;
+        }
+        const latest = state.anomalies[0];
+        const latestFreq = latest.freq >= 10000
+          ? `${(latest.freq / 1000).toFixed(3)}kHz`
+          : `${Number(latest.freq).toFixed(1)}Hz`;
+        const hiddenHint = count > 1 ? `（另有 ${count - 1} 条已折叠，点右侧查看）` : '';
+        el.anomalyLatestPreview.textContent = `${latestFreq} ${latest.note}${hiddenHint}`;
+        el.anomalyList.innerHTML = state.anomalies.map((item) => {
+          const fText = item.freq >= 10000
+            ? `${(item.freq / 1000).toFixed(3)} kHz`
+            : `${Number(item.freq).toFixed(1)} Hz`;
+          return `
+            <div class="anomaly-item" data-id="${escapeHtml(item.id)}">
+              <div class="anomaly-item-main">
+                <div class="anomaly-item-meta">
+                  <button type="button" class="anomaly-jump-btn" data-jump-freq="${item.freq}" title="点击切回此频率复听">${fText}</button>
+                  <span class="anomaly-item-dbfs">${Number(item.dbfs).toFixed(1)} dBFS</span>
+                  <span class="anomaly-item-time">${escapeHtml(item.time)}</span>
+                </div>
+                <div class="anomaly-item-note">${escapeHtml(item.note)}</div>
+              </div>
+              <button type="button" class="anomaly-del-btn" data-del-id="${escapeHtml(item.id)}" aria-label="删除此记录">×</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      el.btnMarkAnomaly.addEventListener('click', () => {
+        const capturedFreq = clamp(state.currentFreq, 1, getMaxSafeFreq());
+        const capturedDbfs = state.dbfs;
+        state.pendingAnomalyFreq = Math.round(capturedFreq * 10) / 10;
+        state.pendingAnomalyDbfs = capturedDbfs;
+
+        // Jump to Manual Sweep mode at the exact captured frequency
+        state.manualFreq = capturedFreq;
+        setMode('manual');
+        setManualFreq(capturedFreq);
+
+        updatePendingAnomalyPill();
+        el.anomalyEditor.classList.remove('hidden');
+        el.anomalyNoteInput.value = '';
+        setTimeout(() => {
+          el.anomalyNoteInput.focus();
+        }, 60);
+        showToast(`已锁定 ${state.pendingAnomalyFreq.toFixed(1)} Hz，可微调并记录异音`);
+      });
+
+      el.btnSyncAnomalyFreq.addEventListener('click', () => {
+        state.pendingAnomalyFreq = Math.round(state.manualFreq * 10) / 10;
+        state.pendingAnomalyDbfs = state.dbfs;
+        updatePendingAnomalyPill();
+        showToast(`已同步至 ${state.pendingAnomalyFreq.toFixed(1)} Hz`);
+      });
+
+      el.anomalyTagChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        const tag = btn.dataset.tag;
+        const cur = el.anomalyNoteInput.value.trim();
+        if (!cur) {
+          el.anomalyNoteInput.value = tag;
+        } else if (!cur.includes(tag)) {
+          el.anomalyNoteInput.value = `${cur}，${tag}`;
+        }
+        el.anomalyNoteInput.focus();
+      });
+
+      el.btnCancelAnomaly.addEventListener('click', () => {
+        el.anomalyEditor.classList.add('hidden');
+        el.anomalyNoteInput.value = '';
+        state.pendingAnomalyFreq = null;
+      });
+
+      el.btnSaveAnomaly.addEventListener('click', () => {
+        const freq = state.pendingAnomalyFreq !== null ? state.pendingAnomalyFreq : Math.round(state.manualFreq * 10) / 10;
+        const dbfs = state.pendingAnomalyDbfs !== null ? state.pendingAnomalyDbfs : state.dbfs;
+        const note = el.anomalyNoteInput.value.trim() || '存在异音（未填写详细描述）';
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+
+        state.anomalies.unshift({
+          id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 6),
+          freq,
+          dbfs,
+          note,
+          time: `${hh}:${mm}:${ss}`
+        });
+        persistAnomalies();
+        renderAnomalies();
+        el.anomalyEditor.classList.add('hidden');
+        el.anomalyNoteInput.value = '';
+        state.pendingAnomalyFreq = null;
+        showToast('异音记录已保存');
+      });
+
+      el.anomalyList.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('[data-jump-freq]');
+        if (jumpBtn) {
+          const f = parseFloat(jumpBtn.dataset.jumpFreq);
+          if (Number.isFinite(f)) {
+            el.anomalyModal.classList.add('hidden');
+            setMode('manual');
+            setManualFreq(f);
+            showToast(`已切回 ${f.toFixed(1)} Hz 复听`);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-id]');
+        if (delBtn) {
+          const id = delBtn.dataset.delId;
+          state.anomalies = state.anomalies.filter((item) => item.id !== id);
+          persistAnomalies();
+          renderAnomalies();
+        }
+      });
+
+      function buildStructuredReport() {
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const sorted = [...state.anomalies].sort((a, b) => Number(a.freq) - Number(b.freq));
+        const minF = Number(sorted[0].freq).toFixed(1);
+        const maxF = Number(sorted[sorted.length - 1].freq).toFixed(1);
+        const lines = [
+          '【正弦波扫频异音测试记录】',
+          `整理时间：${dateStr}`,
+          `异常频点总数：${sorted.length} 个（范围：${minF} Hz ~ ${maxF} Hz）`,
+          '----------------------------------------'
+        ];
+        sorted.forEach((item, idx) => {
+          const fStr = Number(item.freq) >= 10000
+            ? `${(Number(item.freq) / 1000).toFixed(3)} kHz`
+            : `${Number(item.freq).toFixed(1)} Hz`;
+          lines.push(`${idx + 1}. ${fStr} | ${Number(item.dbfs).toFixed(1)} dBFS | ${item.note} (${item.time})`);
+        });
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (e) {
+          showToast('复制失败，请长按报告框手动复制');
+        }
+      }
+
+      function openAnomalyModal(showReportDirectly) {
+        if (state.anomalies.length === 0) return;
+        el.confirmClearBar.classList.add('hidden');
+        el.anomalyModal.classList.remove('hidden');
+        if (showReportDirectly) {
+          openReportPreview();
+        } else {
+          el.reportPreviewBox.classList.add('hidden');
+          el.anomalyList.classList.remove('hidden');
+        }
+      }
+
+      function openReportPreview() {
+        if (state.anomalies.length === 0) return;
+        el.confirmClearBar.classList.add('hidden');
+        el.reportTextarea.value = buildStructuredReport();
+        el.reportPreviewBox.classList.remove('hidden');
+        el.anomalyList.classList.add('hidden');
+      }
+
+      el.btnOpenAnomalyModal.addEventListener('click', () => openAnomalyModal(false));
+      el.btnViewAnomalies.addEventListener('click', () => openAnomalyModal(false));
+      el.btnCopyAnomalies.addEventListener('click', () => openAnomalyModal(true));
+      el.btnModalExportReport.addEventListener('click', openReportPreview);
+      el.btnCloseReportBox.addEventListener('click', () => {
+        el.reportPreviewBox.classList.add('hidden');
+        el.anomalyList.classList.remove('hidden');
+      });
+
+      el.btnCopyReportText.addEventListener('click', () => {
+        copyTextToClipboard(el.reportTextarea.value, '已复制整理好的异音报告');
+      });
+
+      el.btnDownloadReportTxt.addEventListener('click', () => {
+        const content = el.reportTextarea.value || buildStructuredReport();
+        try {
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const d = new Date();
+          const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+          a.href = url;
+          a.download = `异音测试记录_${stamp}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('已导出 TXT 报告文件');
+        } catch (e) {
+          showToast('当前环境不支持直接下载，请点一键复制');
+        }
+      });
+
+      el.btnCloseAnomalyModal.addEventListener('click', () => {
+        el.confirmClearBar.classList.add('hidden');
+        el.reportPreviewBox.classList.add('hidden');
+        el.anomalyList.classList.remove('hidden');
+        el.anomalyModal.classList.add('hidden');
+      });
+      el.anomalyModal.addEventListener('click', (e) => {
+        if (e.target === el.anomalyModal) {
+          el.confirmClearBar.classList.add('hidden');
+          el.reportPreviewBox.classList.add('hidden');
+          el.anomalyList.classList.remove('hidden');
+          el.anomalyModal.classList.add('hidden');
+        }
+      });
+
+      el.anomalyNoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          el.btnSaveAnomaly.click();
+        }
+      });
+
+      // Two-step in-page confirmation before clearing records
+      el.btnClearAnomalies.addEventListener('click', () => {
+        if (state.anomalies.length === 0) return;
+        el.confirmClearText.textContent = `确认清空全部 ${state.anomalies.length} 条异音记录？此操作不可撤销`;
+        el.confirmClearBar.classList.remove('hidden');
+      });
+
+      el.btnCancelClear.addEventListener('click', () => {
+        el.confirmClearBar.classList.add('hidden');
+      });
+
+      el.btnConfirmClear.addEventListener('click', () => {
+        state.anomalies = [];
+        persistAnomalies();
+        renderAnomalies();
+        showToast('已清空全部异音记录');
+      });
+
+      // ==========================================
       // Init
       // ==========================================
+      loadAnomalies();
+      renderAnomalies();
       initStaticArcs();
       resizeScope();
       updateFreqKnobUI();
