@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Sound Ruler" />
   <meta name="theme-color" content="#0b0f17" />
   <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE60lEQVR42u3dO1IrMRCFYTNFRuDQa2AHBOSsmZyAHdw1ELKDG7jKRfk549GjW/5OBJQ9VtF/n25pJM/Ty3a3ITqnyb+AwEHgIHAQOAgcBA4CB4GDwEHgIAIHgYPW67n7CHZf/4Thkn7eXzt++lOXW/aASAFKUzgwkYuSFnBcZ+L34028L2n7+d2RkupwnCUDEKVAqcpHRThOscBEJUoqIVILjiMyYFEbkRp8lIcDFsMgMiEjtY7+w2XngyWd4+/IYNHRQkr5x4SM8SyklH9MyMBHRTiQMSofEzLwUb3nQEbYKUwfOA5gIiMsH2vMY1pPBgXX3ZGaCkJKgxWXaSWMyBi4uExryKCxi8tUBEwasrjYfU7l4NBtPE7nwTkIHFQbDjXloSoL5yBwEDioDxwajkdrOzgHgYPAQeAgcBA4CBwEDhpFz+lGfOWbkKzOPaJz7IHYfn5f/46swwuuv4zGgWNpvPHxEGVlZYD3b1drBnSOUqnPQkaDo2xE8TEOHDViiY8R4KgXRXzkhqN2/PAx2lSWTGWXpfXRBHXRKojJbTLnmB/d34+30+ie/aPi8lhl5ToBLGFAOGam8pzYz+SDeeSA41KcjsI83xVmvhEficvKvnPch3ZpvTi86/fjDQQjzFYuJfd9nQQs0jvH2fjV6CvPXhM9ceG4FJs1BWVpccFHxLJyc09XEQuZU1wsi+VrSAkca1csml0HHFH60LIRvXllnUf0qeyh9lcKVdWLg6N6K1pvS/DNzlRbqiGlwHDcdPV66XvzyipOaOeobewKR1w44qcm8wjqHG3SmnlEhCNLUjKPcM7RMqGZRyw4cqUj8wjkHO1TmXlEgSNjIjKPEM7RK4kTrYn1GskkBYMPvuMXFU0NEvRKjvat/bk6j/Z8TM3CoAdMx8fUOFPr7egZsvM4/fT9Nya2GdXUJR7RXISrxZqtxInHnH1AAYtIg1HZ7EPgyNZ5dNwVBY7cbUeb0YIj4jQyyMohOPKZR7NxgiNcQse54QCOZObRcoTgiJXWoe5TgiOTeTQeGzgCJXe07Q3guCdBuzzXob2lgSNElsfcEgWOHJ1Hl/GAo3+6h91JCY5Vybo+rnOu0MvGwEHgCGkekW0DHD2bj/iHNsARetrS99PB0ae4BC8o4OhWXLKcAgRHSXufE/WCj6UCx1B8JCIDHE3rS7oz5eCoMnc4OrG46ABjnNs64FjMx9IH2K58ZC44xpyVVH0xOHIXl6ovBscIfCQlAxydZ7aRyQBHiFwPu98dHJ3jGvkkxLMAF4nuHRON+KfrOEdJRG4uVBR5mDI4Ri4xWY7zKys5Jrqcg8BB4CBwEDgIHETgIHBQGzh+3l/3P3j+WUYdonaII+cgZYXAQXHh0HY8TsPBOQgc1AYOleVBagrnoGpwMI9EttEIjqXuRBF0R9SmlZ/EPIbsNor1HPgYr6CshUNxGbigFHAOxWXUglJ4KouPkQpKGTj+gomPaGSsLP0FnAMfQ5JRrKzgYzwySvYc+BiMjM1m8/Sy3RUc4u7r399fhzlSnKj9LLjEUPjG29HIWEheMso7BwsZA4u6cJzyAZFKWGyqrVZXhOMSIigpxcSm8k2M6nBc4gModwPRhoxGcMykhO7r+geBAyUpmOgMB1DCAhELDgoru88JHAQOAgeBg8BB4CBwEDgIHAQOInDQfP0HwMBo220ENbAAAAAASUVORK5CYII=" />
-  <title>Sound Ruler V3.1 · 声学测试工具</title>
+  <title>Sound Ruler V3.2 · 声学测试工具</title>
   <style>
     :root {
       --bg-app: #0b0f17;
@@ -1179,7 +1179,7 @@
             <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 0" />
           </svg>
         </div>
-        <h1 style="white-space: nowrap;">Sound Ruler <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan); font-weight: 600;">V3.1</span></h1>
+        <h1 style="white-space: nowrap;">Sound Ruler <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan); font-weight: 600;">V3.2</span></h1>
         <div class="badge" id="statusBadge">
           <span class="led" id="statusLed"></span>
           <span id="statusText">待机</span>
@@ -1683,9 +1683,37 @@
       // Audio Engine (Web Audio API + iOS Stall Self-Heal)
       // ==========================================
       let iosUnlockAudioEl = null;
-      let iosUnlockedOnce = false;
+      let iosSilentBlobUrl = null;
       let stallWatchdogTimer = null;
-      const SILENT_WAV_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      let runtimeWatchdogPerf = 0;
+      let runtimeWatchdogCtxTime = -1;
+      let runtimeLastHealPerf = 0;
+
+      // Build a 1-second 8kHz 8-bit silent WAV Blob so looping keeps iOS media session alive without CPU spam
+      function getSilentKeepaliveUrl() {
+        if (iosSilentBlobUrl) return iosSilentBlobUrl;
+        const sampleRate = 8000;
+        const numSamples = sampleRate;
+        const buf = new ArrayBuffer(44 + numSamples);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+        new Uint8Array(buf, 44).fill(128);
+        iosSilentBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+        return iosSilentBlobUrl;
+      }
 
       // Set iOS 17+ audioSession once on startup (avoiding mid-play route renegotiation)
       try {
@@ -1694,20 +1722,33 @@
         }
       } catch (e) {}
 
-      function unlockIosAudioSessionOnce() {
-        if (iosUnlockedOnce) return;
-        iosUnlockedOnce = true;
+      function startIosKeepalive() {
         try {
           if (!iosUnlockAudioEl) {
             iosUnlockAudioEl = document.createElement('audio');
             iosUnlockAudioEl.setAttribute('playsinline', '');
             iosUnlockAudioEl.setAttribute('webkit-playsinline', '');
+            iosUnlockAudioEl.loop = true;
             iosUnlockAudioEl.preload = 'auto';
-            iosUnlockAudioEl.src = SILENT_WAV_URI;
+            iosUnlockAudioEl.src = getSilentKeepaliveUrl();
           }
-          const p = iosUnlockAudioEl.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (iosUnlockAudioEl.paused) {
+            const p = iosUnlockAudioEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
         } catch (e) {}
+      }
+
+      function stopIosKeepalive() {
+        try {
+          if (iosUnlockAudioEl && !iosUnlockAudioEl.paused) {
+            iosUnlockAudioEl.pause();
+          }
+        } catch (e) {}
+      }
+
+      function unlockIosAudioSessionOnce() {
+        startIosKeepalive();
       }
 
       function teardownAudioContext() {
@@ -1754,10 +1795,18 @@
           state.analyser.connect(state.audioCtx.destination);
 
           state.audioCtx.addEventListener('statechange', () => {
-            if (state.audioCtx && state.audioCtx.sampleRate) {
+            if (!state.audioCtx) return;
+            if (state.audioCtx.sampleRate) {
               el.sampleRateBadge.textContent = `Fs:${(state.audioCtx.sampleRate / 1000).toFixed(0)}k`;
             }
             updateTransportUI();
+            if (state.isPlaying && (state.audioCtx.state === 'suspended' || state.audioCtx.state === 'interrupted')) {
+              const nowPerf = performance.now();
+              if (nowPerf - runtimeLastHealPerf > 1500) {
+                runtimeLastHealPerf = nowPerf;
+                state.audioCtx.resume().catch(() => {});
+              }
+            }
           });
 
           el.sampleRateBadge.textContent = `Fs:${(state.audioCtx.sampleRate / 1000).toFixed(0)}k`;
@@ -1821,6 +1870,7 @@
           state.voiceSource = null;
         }
         state.voicePlaying = false;
+        if (!state.isPlaying) stopIosKeepalive();
         state.voiceStartOffset = 0;
         updateVoiceUI(0);
         updateTransportUI();
@@ -1978,6 +2028,9 @@
 
         state.osc.start();
         state.isPlaying = true;
+        runtimeWatchdogPerf = performance.now();
+        runtimeWatchdogCtxTime = now;
+        startIosKeepalive();
         updateTransportUI();
 
         if (resumePromise && typeof resumePromise.then === 'function') {
@@ -2024,14 +2077,23 @@
         }, 35);
 
         state.isPlaying = false;
+        if (!state.voicePlaying) stopIosKeepalive();
         updateTransportUI();
       }
 
       // Clean up idle AudioContext when iOS PWA goes to background so reopening always gets a fresh audio thread
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && !state.isPlaying && !state.voicePlaying && state.audioCtx) {
-          teardownAudioContext();
-          el.sampleRateBadge.textContent = 'Fs: --';
+        if (document.hidden) {
+          if (!state.isPlaying && !state.voicePlaying && state.audioCtx) {
+            teardownAudioContext();
+            el.sampleRateBadge.textContent = 'Fs: --';
+          }
+        } else if (state.isPlaying && state.audioCtx) {
+          startIosKeepalive();
+          if (state.audioCtx.state !== 'running') {
+            state.audioCtx.resume().catch(() => {});
+          }
+          runtimeWatchdogPerf = performance.now() - 800;
         }
       });
 
@@ -2568,10 +2630,36 @@
 
           const nextFreq = computeAutoSweepFreq(elapsedInCycle);
           state.currentFreq = nextFreq;
-          state.osc.frequency.setValueAtTime(clamp(nextFreq, 1, getMaxSafeFreq()), now);
+          const safeFreq = clamp(nextFreq, 1, getMaxSafeFreq());
+          state.osc.frequency.cancelScheduledValues(now);
+          state.osc.frequency.setValueAtTime(safeFreq, now);
 
           updateReadouts();
           updateSweepMetaUI();
+        }
+
+        // Continuous runtime watchdog: detect mid-playback iOS AudioContext suspension or frozen clock
+        if (state.isPlaying && state.audioCtx && !document.hidden) {
+          const nowPerf = performance.now();
+          if (nowPerf - runtimeWatchdogPerf >= 1000) {
+            const curCtxTime = state.audioCtx.currentTime;
+            const clockFrozen = runtimeWatchdogCtxTime >= 0 && curCtxTime <= runtimeWatchdogCtxTime + 0.005;
+            const ctxNotRunning = state.audioCtx.state !== 'running';
+            runtimeWatchdogPerf = nowPerf;
+            runtimeWatchdogCtxTime = curCtxTime;
+
+            if ((clockFrozen || ctxNotRunning) && (nowPerf - runtimeLastHealPerf > 2500)) {
+              runtimeLastHealPerf = nowPerf;
+              startIosKeepalive();
+              if (state.audioCtx.state === 'suspended') {
+                state.audioCtx.resume().catch(() => {
+                  if (state.isPlaying) startPlayback(true);
+                });
+              } else {
+                startPlayback(true);
+              }
+            }
+          }
         }
 
         if (state.mode === 'voice' && state.voicePlaying && state.audioCtx) {
